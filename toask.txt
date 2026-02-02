@@ -1,0 +1,42 @@
+quel modèle de base (MobileNet, ResNet…)
+overfitting
+Epoch 1/10 - Loss: 64.73 - Val Acc: 24.34%
+models/model.py
+import torch
+from torchvision import models
+import torch.nn as nn
+
+def get_model(num_classes, device):
+    model = models.mobilenet_v2(weights="DEFAULT")
+    for param in model.parameters():
+        param.requires_grad = False
+    model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_classes)
+    model.to(device)
+    return model
+Que fais le train.py étape par étape
+Que fais test.py
+
+
+Optionel test tout le dataset et pas 1 image
+from torchvision.datasets import ImageFolder
+from torch.utils.data import DataLoader
+
+test_dataset = ImageFolder("dataset/test", transform=transform)
+test_loader = DataLoader(test_dataset, batch_size=32)
+
+correct = 0
+total = 0
+with torch.no_grad():
+    for images, labels in test_loader:
+        images, labels = images.to(device), labels.to(device)
+        outputs = model(images)
+        _, predicted = torch.max(outputs, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+print(f"Accuracy sur test set : {correct/total*100:.2f}%")
+
+
+MobileNetV2
+
+Loss: 1.69 - Val Acc: 41.06% si Loss descend c'est très bien

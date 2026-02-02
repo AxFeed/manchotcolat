@@ -1,0 +1,32 @@
+# Dépendances pour Penguin Classifier
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# API FastAPI
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# Interface Streamlit
+streamlit>=1.28.0
+
+# Bot Discord
+discord.py>=2.3.0
+
+# Base de données PostgreSQL
+psycopg2-binary>=2.9.9
+
+# Traitement images
+Pillow>=10.1.0
+
+# Requêtes HTTP
+requests>=2.31.0
+
+# Visualisation données
+plotly>=5.18.0
+pandas>=2.1.0
+
+# Calcul scientifique
+numpy>=1.24.0
